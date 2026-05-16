@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to ThinQr AI - Getting Started</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #334155;
+      background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      border-radius: 24px;
+      margin-bottom: 40px;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 24px 0 12px 0;
+    }
+    .section p, .section li {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .section ul, .section ol {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+    .section li {
+      margin-bottom: 8px;
+    }
+    .icon {
+      width: 32px;
+      height: 32px;
+      background: #e0e7ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 32px 0;
+      flex-wrap: wrap;
+    }
+    .step {
+      text-align: center;
+      flex: 1;
+      min-width: 150px;
+      max-width: 200px;
+    }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: #4f46e5;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 12px;
+    }
+    .step h4 {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .step p {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .alert {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .alert strong {
+      color: #92400e;
+    }
+    .security-note {
+      background: #dcfce7;
+      border-left: 4px solid #22c55e;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .security-note strong {
+      color: #166534;
+    }
+    .setting-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 12px 0;
+    }
+    .setting-card h4 {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .setting-card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+    }
+    .cta-section {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      border-radius: 16px;
+      color: white;
+    }
+    .cta-section h2 {
+      color: white;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: white;
+      color: #4f46e5;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid white;
+      margin-left: 12px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .privacy-item {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 3px solid #4f46e5;
+    }
+    .privacy-item h4 {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .privacy-item p {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin: 0;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.9em;
+      color: #475569;
+    }
+    .highlight {
+      background: #fef3c7;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .permission-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 16px 0;
+      transition: border-color 0.2s;
+    }
+    .permission-card.granted {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    .permission-card.denied {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .permission-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .permission-info { flex: 1; }
+    .permission-info h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .permission-info p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+    }
+    .permission-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .status-granted { color: #16a34a; }
+    .status-denied  { color: #dc2626; }
+    .status-prompt  { color: #9333ea; }
+    .btn-permission {
+      flex-shrink: 0;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-permission:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .btn-permission:active { transform: scale(0.97); }
+    .btn-permission.ask {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+    }
+    .btn-permission.granted-btn {
+      background: #dcfce7;
+      color: #16a34a;
+      cursor: default;
+    }
+    .btn-permission.denied-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      cursor: default;
+    }
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .steps {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn-secondary {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>Welcome to ThinQr AI</h1>
+      <p>Your AI tutor that helps you learn at your level — whether you need guided hints, direct answers, or deeper exploration.</p>
+    </div>
+
+    <!-- Quick Start Steps -->
+    <div class="section">
+      <h2><span class="icon">🚀</span> Quick Start Guide</h2>
+      <p>Get up and running in 3 simple steps:</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Install Extension</h4>
+          <p>You just did this! ThinQr AI is now in your browser.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Add API Key</h4>
+          <p>Get a free key from Google AI Studio (see below).</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Start Learning</h4>
+          <p>Click the ThinQr AI button on any webpage with questions.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Permissions Setup -->
+    <div class="section" id="permissions-section">
+      <h2><span class="icon">🔒</span> Grant Permissions</h2>
+      <p>ThinQr AI uses your microphone for voice input so you can speak your questions instead of typing. Click the button below to allow access now — Chrome will show a confirmation popup.</p>
+
+      <div class="permission-card" id="mic-card">
+        <div class="permission-icon">🎤</div>
+        <div class="permission-info">
+          <h4>Microphone</h4>
+          <p>Required for voice input (speak your question instead of typing). Your audio is processed locally by Chrome and never stored.</p>
+          <div class="permission-status" id="mic-status"></div>
+        </div>
+        <button class="btn-permission ask" id="mic-btn">Allow Microphone</button>
+      </div>
+    </div>
+
+    <!-- API Key Setup -->
+    <div class="section">
+      <h2><span class="icon">🔐</span> API Key Setup (Required)</h2>
+      
+      <div class="alert">
+        <strong>Why do I need an API key?</strong> ThinQr AI uses Google's Gemini AI to answer your questions. Your API key acts like a secure bridge connecting your browser directly to Google's AI. We don't store or process your data on our servers — everything happens directly between you and Google.
+      </div>
+
+      <div class="security-note">
+        <strong>Security Note:</strong> Your API key is stored <strong>securely on your computer only</strong>. It is never transmitted to our servers or shared with anyone.
+      </div>
+
+      <h3>How to Get Your Free API Key:</h3>
+      <ol>
+        <li>Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #4f46e5; font-weight: 600;">Google AI Studio</a> (you'll need a free Google account)</li>
+        <li>Click the "Create API Key" button</li>
+        <li>Give your key a name (like "ThinQr AI")</li>
+        <li>Copy the generated key (it usually starts with "AIza...")</li>
+        <li>Click the ThinQr AI extension icon in your browser's toolbar</li>
+        <li>Paste your key into the settings panel</li>
+      </ol>
+
+      <p style="margin-top: 16px;"><strong>Good to know:</strong> Google provides generous free tier limits for the Gemini API (thousands of requests per day). For most students, this is more than enough.</p>
+    </div>
+
+    <!-- UI Settings Explained -->
+    <div class="section">
+      <h2><span class="icon">⚙️</span> Understanding the Settings</h2>
+      <p>ThinQr AI adapts to how you like to learn. Here's what each setting does:</p>
+
+      <div class="setting-card">
+        <h4><span>💡</span> Help Level</h4>
+        <p><strong>Learn:</strong> Guided hints and questions — helps you figure it out yourself without giving the answer.</p>
+        <p><strong>Answer:</strong> Direct, step-by-step solutions — best when you're stuck and need immediate help.</p>
+        <p><strong>Explore:</strong> Deep context and related concepts — great for curious learners who want to go beyond the question.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4><span>👤</span> Age Group</h4>
+        <p>This ensures we show appropriate, safe content for younger users and helps tune the AI's teaching style. <strong>Kids and teens</strong> see only safe, non-tracking educational ads. <strong>Adults</strong> see standard contextual ads. Choose "Prefer not to say" if you'd rather not specify.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4><span>🛡️</span> Student-Safe Detection</h4>
+        <p>When enabled, ThinQr AI detects if you're working on homework or a test. Instead of immediately giving the answer, it asks which Help Level you want — encouraging you to try "Learn" mode first. Perfect for building problem-solving skills.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4><span>🔒</span> Settings Passcode</h4>
+        <p>Parents can set an optional passcode to lock the settings panel. This prevents kids from changing the Age Group, disabling Student-Safe Detection, or modifying the Help Level.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4><span>🤖</span> AI Model (Paid Users)</h4>
+        <p>After upgrading, you can choose from different Google AI models. Some models are incredibly fast and great for quick questions, while others are designed for complex, multi-step reasoning and advanced math.</p>
+      </div>
+    </div>
+
+    <!-- How to Use -->
+    <div class="section">
+      <h2><span class="icon">📖</span> How to Use ThinQr AI</h2>
+      
+      <p>Using ThinQr AI is simple and intuitive:</p>
+
+      <ol style="margin: 20px 0;">
+        <li><strong>Navigate to any educational website</strong> — works seamlessly with online textbooks, study guides, and homework platforms.</li>
+        <li><strong>Click the "Help me with this question" button</strong> — ThinQr AI automatically looks at the question on your screen.</li>
+        <li><strong>Chat naturally</strong> — Type or speak phrases like:
+          <ul style="margin-top: 8px;">
+            <li>"Explain this concept to me like I'm 5"</li>
+            <li>"Is my final answer correct?"</li>
+            <li>"Give me a hint, but don't tell me the answer"</li>
+            <li>"How do I solve this step by step?"</li>
+          </ul>
+        </li>
+        <li><strong>The AI sees what you see</strong> — It analyzes the page along with your question to give highly accurate, personalized help.</li>
+      </ol>
+
+      <h3>Voice Features 🎙️</h3>
+      <p style="margin-bottom: 16px;">ThinQr AI includes built-in accessibility features to make learning easier:</p>
+      <ul style="margin-bottom: 20px;">
+        <li><strong>Speak your questions:</strong> Click the microphone button in the chat box to ask your question out loud instead of typing.</li>
+        <li><strong>Listen to answers:</strong> Click the "Listen" button next to any AI response to have it read aloud in a natural-sounding voice.</li>
+      </ul>
+
+      <div class="alert">
+        <strong>Pro Tip:</strong> You can always type follow-up questions in the chat box. The AI remembers the context of the conversation and what you're working on.
+      </div>
+    </div>
+
+    <!-- Free vs Paid -->
+    <div class="section">
+      <h2><span class="icon">💎</span> Free vs. Paid</h2>
+      
+      <p>ThinQr AI is free to use with some limits:</p>
+
+      <div class="privacy-grid">
+        <div class="privacy-item">
+          <h4>Free Tier</h4>
+          <p>20 requests/day for first 14 days, then 5 requests/day. Uses the standard AI model. Educational ads shown.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>Paid License</h4>
+          <p>Unlimited requests. Choose from advanced AI models. No ads. Available by supporting us on BuyMeACoffee.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>Donor</h4>
+          <p>Same benefits as paid license. Show your support for keeping ThinQr AI free for students who need it.</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px;">Activating a license or donation immediately removes the daily request limits and hides all ads.</p>
+    </div>
+
+    <!-- Privacy & Data -->
+    <div class="section">
+      <h2><span class="icon">🔒</span> Your Privacy Matters</h2>
+      
+      <p>We built ThinQr AI with privacy as a core principle. You own your data.</p>
+
+      <div class="privacy-grid">
+        <div class="privacy-item">
+          <h4>No Servers</h4>
+          <p>ThinQr AI does not operate a backend server. All processing happens directly between your browser and Google's AI.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>API Key Security</h4>
+          <p>Your API key is stored securely on your computer. It is never transmitted to us or shared with anyone else.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>Personal Data</h4>
+          <p>We don't collect your name, email, browsing history, or any personally identifiable information.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>Safe Advertising</h4>
+          <p>Kids under 13 only see safe, educational content without any behavioral tracking. We never sell your data.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>No Tracking</h4>
+          <p>We don't use third-party tracking software. The only thing we count locally is your daily request limit.</p>
+        </div>
+        <div class="privacy-item">
+          <h4>Your Device, Your Control</h4>
+          <p>Your settings, license, and usage history live entirely on your computer. If you uninstall the extension, it's all gone.</p>
+        </div>
+      </div>
+
+      <div class="security-note" style="margin-top: 20px;">
+        <strong>Bottom Line:</strong> We don't want your data. We just want to help you learn. Your information stays on your computer.
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section">
+      <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
+      
+      <div class="setting-card">
+        <h4>Does ThinQr AI work on any website?</h4>
+        <p>Yes! It works on almost any webpage where you can see questions or problems. This includes major educational platforms, online textbooks, and study guides. PDFs opened in browser tabs may have limited support depending on your PDF viewer.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4>Will ThinQr AI give me answers on tests?</h4>
+        <p>That's up to you. We encourage academic integrity. The "Student-Safe Detection" feature is designed to prompt you to think before getting answers. Use ThinQr AI to learn, not to cheat.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4>Why do I see ads?</h4>
+        <p>Maintaining and improving ThinQr AI takes time and resources. Ads help us keep the basic version free for students. If you'd prefer an ad-free experience with more features, consider supporting us by buying a license.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4>Can I use this on multiple devices?</h4>
+        <p>Your license is tied to your email address. If you reinstall ThinQr AI or install it on another computer, simply enter the same email address and paste your license key again.</p>
+      </div>
+
+      <div class="setting-card">
+        <h4>What if I hit my daily limit?</h4>
+        <p>Free users get 20 requests/day for the first 2 weeks, then 5/day. Limits reset at midnight UTC. Upgrade anytime to remove limits instantly.</p>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <h2>Ready to Start Learning?</h2>
+      <button class="btn-primary" id="openThinQr">Open ThinQr AI Sidebar</button>
+      <button class="btn-secondary" id="viewSettings">View Settings</button>
+    </div>
+
+    <p style="text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 24px;">
+      You can always reopen this guide from the Settings panel in ThinQr AI.
+    </p>
+  </div>
+
+  <script src="welcome.js"></script>
+</body>
+</html>
