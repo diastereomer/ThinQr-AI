@@ -1,25 +1,28 @@
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 
-// Open welcome page on first install
+// Open welcome page on first install and create context menu
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     chrome.tabs.create({
       url: chrome.runtime.getURL('welcome.html')
     });
   }
+  
+  chrome.contextMenus.create({
+    id: "thinqr-guide",
+    title: "Guide me through this with ThinQr",
+    contexts: ["selection"]
+  });
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === "thinqr-guide" && tab?.windowId) {
+    chrome.sidePanel.open({ windowId: tab.windowId });
+    chrome.storage.local.set({ pendingSelection: info.selectionText });
+  }
 });
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (message.type === "captureTab") {
-    chrome.tabs.captureVisibleTab({ format: "jpeg", quality: 85 })
-      .then((dataUrl) => sendResponse({ success: true, dataUrl }))
-      .catch((err) => {
-        console.error("captureVisibleTab error:", err);
-        sendResponse({ success: false, error: String(err?.message || err) });
-      });
-    return true;
-  }
-
   // Handle requests from welcome page to open side panel
   if (message.action === 'openSidePanel') {
     console.log('[Background] Opening side panel for window:', _sender.tab?.windowId);
